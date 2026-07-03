@@ -1,0 +1,71 @@
+name: new-api
+
+services:
+  new-api:
+    image: ${NEW_API_IMAGE:-ai-gateway:fix37-perf-metric-20260630192157}
+    container_name: ai-gateway
+    restart: unless-stopped
+    command: --log-dir /app/logs
+    env_file:
+      - .env
+    ports:
+      - "${AI_GATEWAY_BIND_ADDR:-0.0.0.0}:${AI_GATEWAY_PORT:-3200}:3000"
+    volumes:
+      - ./data:/data
+      - ./logs:/app/logs
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - ERROR_LOG_ENABLED=true
+      - RELAY_TIMEOUT=900
+      - STREAMING_TIMEOUT=300
+      - BATCH_UPDATE_ENABLED=true
+      - NODE_NAME=new-api-tencent-1
+      - PARTNER_API_ENABLED=${PARTNER_API_ENABLED:-true}
+      - PARTNER_API_ALLOWED_IPS=${PARTNER_API_ALLOWED_IPS:-0.0.0.0/0,::/0}
+      - PARTNER_API_DEFAULT_GROUP=${PARTNER_API_DEFAULT_GROUP:-mPlatform}
+      - OTEL_ENABLED=${OTEL_ENABLED:-false}
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT:-http://127.0.0.1:4318}
+      - OTEL_SERVICE_NAME=${OTEL_SERVICE_NAME:-ai-gateway}
+      - OTEL_DEPLOYMENT_ENVIRONMENT=${OTEL_DEPLOYMENT_ENVIRONMENT:-production}
+    depends_on:
+      - new-api-postgres
+      - new-api-redis
+    networks:
+      - new-api-network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://localhost:3000/api/status
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  new-api-postgres:
+    image: postgres:15
+    container_name: ai-gateway-postgres
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    networks:
+      - new-api-network
+
+  new-api-redis:
+    image: redis:latest
+    container_name: ai-gateway-redis
+    restart: unless-stopped
+    env_file:
+      - .env
+    command:
+      - sh
+      - -c
+      - redis-server --requirepass "$$(printenv REDIS_PASSWORD)"
+    volumes:
+      - ./redis_data:/data
+    networks:
+      - new-api-network
+
+networks:
+  new-api-network:
+    driver: bridge

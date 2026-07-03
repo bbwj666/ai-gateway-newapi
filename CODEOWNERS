@@ -1,0 +1,32 @@
+# CODEOWNERS
+# Replace placeholders with actual GitLab users or groups before enabling required approvals.
+
+*                                   @wushihong
+
+# Governance and release-sensitive files
+AGENTS.md                           @wushihong
+CLAUDE.md                           @wushihong
+CODEOWNERS                          @wushihong
+.gitlab-ci.yml                      @wushihong
+.gitlab/**                          @wushihong
+docs/**                             @wushihong
+*.md                                @wushihong
+
+# Deployment and runtime configuration
+docker-compose*.yml                 @wushihong
+Dockerfile*                         @wushihong
+*.service                           @wushihong
+
+# Core gateway and billing paths
+relay/**                            @wushihong
+middleware/**                       @wushihong
+setting/**                          @wushihong
+service/**                          @wushihong
+model/**                            @wushihong
+controller/**                       @wushihong
+router/**                           @wushihong
+pkg/billingexpr/**                  @wushihong
+
+# Frontend themes
+web/default/**                      @wushihong
+web/classic/**                      @wushihong

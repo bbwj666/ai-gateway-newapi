@@ -1,0 +1,57 @@
+.idea
+.vscode
+.zed
+.history
+upload
+*.exe
+*.db
+build
+*.db-journal
+logs
+web/default/dist
+web/classic/dist
+web/node_modules
+web/dist
+.env
+one-api
+new-api
+/__debug_bin*
+.DS_Store
+tiktoken_cache
+.eslintcache
+.gocache
+.gomodcache/
+.cache
+plans
+.claude
+.cursor
+
+electron/node_modules
+electron/dist
+data/
+.gocache-temp
+.gopath
+.test
+token_estimator_test.go
+skills-lock.json
+
+
+# GitLab security analyzer reports
+gl-*-report.json
+
+# Local AI-evals baseline exports
+exports/ai_evals/
+__pycache__/
+
+# Local deployment image archives
+deploy/images/
+images/
+*.tar
+*.tar.gz
+
+# Local runtime/deployment state
+.env.*
+postgres_data/
+redis_data/
+logs/
+deploy/db-backups/
